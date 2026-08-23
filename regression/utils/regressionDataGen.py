@@ -211,7 +211,7 @@ class dataOpenMLLoad(object):
                 non_categorial_indices = np.where(np.array(categorical_indicator) == False)[0] # find where categorical columns are  
                 Xy = Xy.iloc[:, [*non_categorial_indices, -1]] # Slice columns -- ignore categorical X columns and add y column (-1)
                 attribute_names = [attribute_names[i] for i in non_categorial_indices]        
-            Xy.replace('?', np.NaN, inplace=True) # replace ? with NaNs    
+            Xy.replace('?', np.nan, inplace=True) # replace ? with NaNs    
             Xy = Xy[Xy.iloc[:, -1].notna()] # remove all the rows whose labels are NaN
             y_after_NaN_removal = Xy.iloc[:, -1]
             Xy.dropna(axis=1, inplace=True) # drop all the columns with missing entries
@@ -239,7 +239,7 @@ class dataOpenMLLoad(object):
             prompt = init
             for i in range(len(row)-label):
                 v = row[i]
-                if isinstance(v, np.float):
+                if isinstance(v, float):
                     prompt += "%s=%.4f, " % (feature_names[i], v)
                 elif isinstance(v, np.integer):
                     prompt += "%s=%d, " % (feature_names[i], v)
@@ -256,7 +256,7 @@ class dataOpenMLLoad(object):
             prompt = "When we have " 
             for i in range(len(row)-label):
                 v = row[i]
-                if isinstance(v, np.float):
+                if isinstance(v, float):
                     prompt += "x%d=%.4f, " % (i+1, v) 
                 elif isinstance(v, np.integer):
                     prompt += "x%d=%d, " % (i+1, v)
